@@ -1,0 +1,16 @@
+{
+  "name": "SmartCalc – Modern Calculator",
+  "short_name": "SmartCalc",
+  "description": "A modern, fully-featured calculator PWA",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#f59e0b",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

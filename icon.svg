@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <clipPath id="rounded">
+      <rect x="0" y="0" width="1024" height="1024" rx="225" ry="225"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#rounded)">
+    <!-- quadrant fills -->
+    <rect x="0" y="0" width="512" height="512" fill="#FF9500"/>
+    <rect x="512" y="0" width="512" height="512" fill="#FF9500"/>
+    <rect x="0" y="512" width="512" height="512" fill="#FF9500"/>
+    <rect x="512" y="512" width="512" height="512" fill="#E5E5E5"/>
+    <!-- dividers -->
+    <rect x="497" y="0" width="30" height="1024" fill="#000000"/>
+    <rect x="0" y="497" width="1024" height="30" fill="#000000"/>
+    <!-- + symbol (top-left) -->
+    <rect x="180" y="230" width="152" height="52" fill="#FFFFFF"/>
+    <rect x="230" y="180" width="52" height="152" fill="#FFFFFF"/>
+    <!-- − symbol (top-right) -->
+    <rect x="692" y="230" width="152" height="52" fill="#FFFFFF"/>
+    <!-- × symbol (bottom-left) -->
+    <line x1="183" y1="695" x2="330" y2="840" stroke="#FFFFFF" stroke-width="52" stroke-linecap="round"/>
+    <line x1="330" y1="695" x2="183" y2="840" stroke="#FFFFFF" stroke-width="52" stroke-linecap="round"/>
+    <!-- = symbol (bottom-right) -->
+    <rect x="692" y="670" width="152" height="44" fill="#333333"/>
+    <rect x="692" y="742" width="152" height="44" fill="#333333"/>
+  </g>
+</svg>

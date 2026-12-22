@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SmartCalc – A modern, fully-featured calculator PWA" />
+  <title>SmartCalc – Modern Calculator</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- History Panel -->
+    <aside class="history-panel" id="historyPanel" aria-label="Calculation history" aria-hidden="true">
+      <div class="history-header">
+        <button class="btn-icon btn-back-history" id="historyBackBtn" aria-label="Close history panel">&#8592;</button>
+        <h2 class="history-title">History</h2>
+        <button class="btn-icon" id="clearHistoryBtn" aria-label="Clear history">Clear</button>
+      </div>
+      <ul class="history-list" id="historyList" role="list">
+        <!-- History items injected by JS -->
+      </ul>
+      <p class="history-empty" id="historyEmpty">No calculations yet.</p>
+    </aside>
+
+    <!-- Backdrop for history panel -->
+    <div class="history-backdrop" id="historyBackdrop" aria-hidden="true"></div>
+
+    <!-- Calculator -->
+    <main class="calculator" role="main">
+      <!-- Top bar -->
+      <div class="calc-topbar">
+        <button class="btn-icon" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+          <span class="icon-sun" aria-hidden="true">☀</span>
+          <span class="icon-moon" aria-hidden="true">☽</span>
+        </button>
+        <span class="app-title">SmartCalc</span>
+        <button class="btn-icon" id="historyToggle" aria-label="Toggle history panel" title="History">
+          <span aria-hidden="true">⏱</span>
+        </button>
+      </div>
+
+      <!-- Display -->
+      <div class="calc-display" aria-live="polite" aria-atomic="true">
+        <div class="display-expression" id="displayExpression" aria-label="Expression"></div>
+        <div class="display-result" id="displayResult" aria-label="Result">0</div>
+      </div>
+
+      <!-- Scientific panel toggle -->
+      <button class="scientific-toggle" id="scientificToggle" aria-expanded="false" aria-controls="scientificPanel">
+        Scientific ▾
+      </button>
+
+      <!-- Scientific panel -->
+      <div class="scientific-panel" id="scientificPanel" aria-hidden="true">
+        <div class="scientific-grid">
+          <button class="btn btn-scientific" data-action="square" title="x²">x²</button>
+          <button class="btn btn-scientific" data-action="sqrt" title="√x">√</button>
+          <button class="btn btn-scientific" data-action="power" title="xʸ">xʸ</button>
+          <button class="btn btn-scientific" data-action="inverse" title="1/x">1/x</button>
+          <button class="btn btn-scientific" data-action="sin" title="sin">sin</button>
+          <button class="btn btn-scientific" data-action="cos" title="cos">cos</button>
+          <button class="btn btn-scientific" data-action="tan" title="tan">tan</button>
+          <button class="btn btn-scientific" data-action="log" title="log₁₀">log</button>
+          <button class="btn btn-scientific" data-action="ln" title="ln">ln</button>
+          <button class="btn btn-scientific" data-action="pi" title="π">π</button>
+          <button class="btn btn-scientific" data-action="euler" title="e">e</button>
+          <button class="btn btn-scientific" data-action="open-paren" title="(">(</button>
+          <button class="btn btn-scientific" data-action="close-paren" title=")">)</button>
+          <button class="btn btn-scientific" data-action="abs" title="|x|">|x|</button>
+        </div>
+      </div>
+
+      <!-- Main button grid -->
+      <div class="btn-grid" id="btnGrid">
+        <!-- Row 1 -->
+        <button class="btn btn-function" data-action="clear" title="All Clear">AC</button>
+        <button class="btn btn-function" data-action="delete" title="Delete last">DEL</button>
+        <button class="btn btn-function" data-action="percent" title="Percent">%</button>
+        <button class="btn btn-operator" data-action="divide" title="Divide">÷</button>
+
+        <!-- Row 2 -->
+        <button class="btn btn-number" data-action="digit" data-value="7">7</button>
+        <button class="btn btn-number" data-action="digit" data-value="8">8</button>
+        <button class="btn btn-number" data-action="digit" data-value="9">9</button>
+        <button class="btn btn-operator" data-action="multiply" title="Multiply">×</button>
+
+        <!-- Row 3 -->
+        <button class="btn btn-number" data-action="digit" data-value="4">4</button>
+        <button class="btn btn-number" data-action="digit" data-value="5">5</button>
+        <button class="btn btn-number" data-action="digit" data-value="6">6</button>
+        <button class="btn btn-operator" data-action="subtract" title="Subtract">−</button>
+
+        <!-- Row 4 -->
+        <button class="btn btn-number" data-action="digit" data-value="1">1</button>
+        <button class="btn btn-number" data-action="digit" data-value="2">2</button>
+        <button class="btn btn-number" data-action="digit" data-value="3">3</button>
+        <button class="btn btn-operator" data-action="add" title="Add">+</button>
+
+        <!-- Row 5 -->
+        <button class="btn btn-function" data-action="negate" title="Toggle sign">+/−</button>
+        <button class="btn btn-number" data-action="digit" data-value="0">0</button>
+        <button class="btn btn-number" data-action="decimal" title="Decimal point">.</button>
+        <button class="btn btn-equals" data-action="equals" title="Equals">=</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/parser.js" defer></script>
+  <script src="js/history.js" defer></script>
+  <script src="js/app.js" defer></script>
+
+  <script>
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function (err) {
+          console.warn('SW registration failed:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
